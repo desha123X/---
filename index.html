@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية لرمرومتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffc9dc;--paper:#fff5f8;--ink:#6b1039;--red:#d6336c;--gold:#b0165a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center}
+main{min-height:100%;display:grid;place-items:center;padding:24px}
+section{width:min(100%,380px);position:relative;z-index:1}
+[hidden]{display:none}
+h1{font-family:'Aref Ruqaa',serif;color:var(--gold);font-size:2.4rem;margin:0 0 12px}
+input,button{font:inherit;font-size:1.1rem;width:100%;padding:14px;border-radius:12px;border:2px solid var(--gold);margin-top:12px}
+input{background:var(--paper);color:var(--ink);text-align:center}
+button{background:var(--red);color:var(--paper);font-weight:700;cursor:pointer}
+#err{min-height:1.5em;color:var(--gold)}
+article{background:var(--paper);color:var(--ink);border-radius:6px;padding:28px 22px;border-top:10px solid var(--red);line-height:1.9;font-size:1.15rem;white-space:pre-line;margin-top:16px}
+i{position:fixed;top:-20px;color:var(--red);opacity:.45;font-style:normal;pointer-events:none;animation:fall linear infinite}
+.stage{position:relative;height:300px;margin-top:12px;border:2px dashed var(--red);border-radius:16px;overflow:hidden;background:var(--paper)}
+.stage button{position:absolute;width:64px;height:64px;padding:0;margin:0;border:0;background:none;font-size:2.6rem}
+#env{font-size:6rem;background:none;border:0;animation:beat 1.2s ease-in-out infinite}
+#no{position:relative;background:var(--paper);color:var(--ink);transition:transform .2s}
+#count{font-size:1.5rem;font-weight:700;color:var(--gold)}
+@keyframes beat{50%{transform:scale(1.12)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button{font-size:2.2rem;background:var(--paper);min-height:84px}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media (prefers-reduced-motion:reduce){i{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <h1>هدية لرمرومتي </h1>
+    <p>في مفاجأة مستنياكي</p>
+    <p>اكتبي كلمة السر عشان تفتحي🔐</p>
+    <form id="f">
+      <input id="pw" type="password" autocomplete="off" aria-label="كلمة السر" placeholder="كلمة السر">
+      <button>افتحي الهدية</button>
+    </form>
+    <p id="err" role="alert"></p>
+  </section>
+  <section id="game" hidden>
+    <h1>امسكي القلب 💘</h1>
+    <p>المسيه 5 مرات عشان الجواب يظهر <b id="score">0</b> من 5</p>
+    <div class="stage"><button id="heart" type="button" aria-label="القلب">💖</button></div>
+  </section>
+  <section id="pop" hidden>
+    <h1>فرقعي البلالين 🎈</h1>
+    <p>كل بالونة وراها كلمة</p>
+    <div class="grid" id="balloons"></div>
+    <p id="line" style="font-size:1.4rem;min-height:2em"></p>
+    <button id="popNext" type="button" hidden>كملي</button>
+  </section>
+  <section id="match" hidden>
+    <h1>وصلي كل اتنين زي بعض 🧠</h1>
+    <div class="grid" id="cards"></div>
+  </section>
+  <section id="ask" hidden>
+    <h1>سؤال أخير</h1>
+    <p>بتحبيني؟</p>
+    <button id="yes" type="button">أيوه</button>
+    <button id="no" type="button">لأ</button>
+  </section>
+  <section id="mail" hidden>
+    <h1>كنت عارف </h1>
+    <p>في جواب عشانك افتحيه</p>
+    <button id="env" type="button" aria-label="افتحي الجواب">💌</button>
+  </section>
+  <section id="gift" hidden>
+    <h1>كل سنة وانتي طيبة يا رمرومتي </h1>
+    <article id="msg"></article>
+    <div role="img" aria-label="رسمة راجل أقرع" style="font-size:5rem">👨‍🦲</div>
+    <p id="count"></p>
+    <button id="jar" type="button">🗑️ اسحبي أمنية من البرطمان</button>
+    <p id="wish" role="status"></p>
+  </section>
+</main>
+<script>
+// غيّر كلمة السر والرسالة من هنا
+const PASSWORD = "2027";
+const MESSAGE = `كل سنة وانتي طيبة يا رمرومتي
+
+أنا داخل على سنة جديدة
+معايا أحلى حد عرفته في حياتي
+وباذن الله كل سنه واحنا مع بعض ونكون مع بعض ديما
+
+نفسي أشوفك دايما مبسوطة وبتضحكي كدا 
+وباذن الله أشوفك أحلى دكتورة أسنان في الدنيا
+وأبقى أول واحد يقولك مبروك يا دكتورة
+
+وعقبال سنين كتير أوي
+وإحنا لسه مع بعض
+
+ ممكن الكلام يكون دا ف فتره قريبه بس دا ال انا حاسو 
+
+عزيزك
+مصطفى الأقرع`;
+
+const $ = id => document.getElementById(id);
+const norm = s => s.trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+$("f").onsubmit = e => {
+  e.preventDefault();
+  if (norm($("pw").value) !== norm(PASSWORD)) { $("err").textContent = "كلمة السر غلط جربي تاني"; return; }
+  show("game");
+  move();
+  for (let n = 0; n < 40; n++) {
+    const s = document.createElement("i");
+    s.textContent = "♥";
+    s.style.cssText = `left:${Math.random()*97}%;font-size:${10+Math.random()*16}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;
+    document.body.appendChild(s);
+  }
+};
+
+function show(id) {
+  document.querySelectorAll("section").forEach(x => x.hidden = x.id !== id);
+}
+function move() {
+  $("heart").style.left = Math.random() * 75 + "%";
+  $("heart").style.top = Math.random() * 75 + "%";
+}
+let score = 0, timer;
+$("heart").onclick = () => {
+  $("score").textContent = ++score;
+  if (score >= 5) { clearInterval(timer); show("pop"); } else move();
+};
+timer = setInterval(() => { if (!$("game").hidden) move(); }, 1300);
+let tries = 0;
+$("no").onclick = () => {
+  tries++;
+  $("no").textContent = ["متأكدة؟", "فكري تاني", "مفيش لأ 😂"][Math.min(tries - 1, 2)];
+  $("no").style.transform = `translateX(${tries % 2 ? 30 : -30}%) scale(${Math.max(1 - tries * .15, .4)})`;
+  $("yes").style.padding = 14 + tries * 8 + "px";
+};
+$("yes").onclick = () => show("mail");
+function countdown() {
+  let t = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
+  $("count").textContent = t <= 0 ? "سنة 2027 سعيدة 🎆" :
+    `فاضل على 2027 ${Math.floor(t/86400)} يوم و ${Math.floor(t%86400/3600)} ساعة و ${Math.floor(t%3600/60)} دقيقة و ${t%60} ثانية`;
+}
+$("env").onclick = () => {
+  show("gift");
+  countdown();
+  setInterval(countdown, 1000);
+  const chars = Array.from(MESSAGE);
+  let i = 0;
+  const w = setInterval(() => {
+    $("msg").textContent += chars[i++];
+    if (i >= chars.length) clearInterval(w);
+  }, 55);
+};
+const WISHES = ["نخرج سوا خروجة حلوة 🍦","أحضر يوم تخرجك وأقولك يا دكتورة 🎓","نتصور سوا صور كتير 📸","نفضل نضحك سوا طول السنة 😂","نحقق أحلامنا سوا واحد واحد ✨"];
+let w = 0;
+$("jar").onclick = () => { $("wish").textContent = WISHES[w++ % WISHES.length]; };
+const WORDS = ["بحبك","تاني","وتالت","ورابع","كفايا اربعه","💗"];
+const said = Array(6).fill("");
+let popped = 0;
+WORDS.forEach((word, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = "🎈"; b.setAttribute("aria-label", "بالونة " + (i + 1));
+  b.onclick = () => {
+    b.disabled = true; b.textContent = "💥";
+    said[i] = word;
+    $("line").textContent = said.filter(Boolean).join(" ");
+    if (++popped === 6) $("popNext").hidden = false;
+  };
+  $("balloons").appendChild(b);
+});
+$("popNext").onclick = () => show("match");
+let open_ = [], found = 0;
+["🦷","🌹","🎁","🦷","🌹","🎁"].sort(() => Math.random() - .5).forEach(face => {
+  const c = document.createElement("button");
+  c.type = "button"; c.textContent = "❔"; c.dataset.face = face;
+  c.onclick = () => {
+    if (open_.length === 2 || c.textContent !== "❔") return;
+    c.textContent = face; open_.push(c);
+    if (open_.length < 2) return;
+    if (open_[0].dataset.face === open_[1].dataset.face) {
+      open_ = [];
+      if (++found === 3) setTimeout(() => show("ask"), 700);
+    } else setTimeout(() => { open_.forEach(x => x.textContent = "❔"); open_ = []; }, 800);
+  };
+  $("cards").appendChild(c);
+});
+</script>
+</body>
+</html>
