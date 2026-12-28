@@ -132,7 +132,7 @@ timer = setInterval(() => { if (!$("game").hidden) move(); }, 1300);
 let tries = 0;
 $("no").onclick = () => {
   tries++;
-  $("no").textContent = ["متأكدة؟", "فكري تاني", "مفيش لأ 😂"][Math.min(tries - 1, 2)];
+  $("no").textContent = ["يبت متاكدذا؟", "فكري تاني", "مفيش لأ 😂"][Math.min(tries - 1, 2)];
   $("no").style.transform = `translateX(${tries % 2 ? 30 : -30}%) scale(${Math.max(1 - tries * .15, .4)})`;
   $("yes").style.padding = 14 + tries * 8 + "px";
 };
@@ -153,7 +153,7 @@ $("env").onclick = () => {
     if (i >= chars.length) clearInterval(w);
   }, 55);
 };
-const WISHES = ["نخرج سوا خروجة حلوة 🍦","أحضر يوم تخرجك وأقولك يا دكتورة 🎓","نتصور سوا صور كتير 📸","نفضل نضحك سوا طول السنة 😂","نحقق أحلامنا سوا واحد واحد ✨"];
+const WISHES = ["نخرج سوا خروجة حلوة ","أحضر يوم تخرجك وأقولك يا دكتورة 🎓","نتصور سوا صور كتير ","نفضل نضحك سوا طول السنة 😂","نحقق أحلامنا سوا واحد واحد ✨"];
 let w = 0;
 $("jar").onclick = () => { $("wish").textContent = WISHES[w++ % WISHES.length]; };
 const WORDS = ["بحبك","تاني","وتالت","ورابع","كفايا اربعه","💗"];
@@ -172,7 +172,7 @@ WORDS.forEach((word, i) => {
 });
 $("popNext").onclick = () => show("match");
 let open_ = [], found = 0;
-["🦷","🌹","🎁","🦷","🌹","🎁"].sort(() => Math.random() - .5).forEach(face => {
+["🦷","🩺","👩‍⚕️","🦷","🩺","👩‍⚕️"].sort(() => Math.random() - .5).forEach(face => {
   const c = document.createElement("button");
   c.type = "button"; c.textContent = "❔"; c.dataset.face = face;
   c.onclick = () => {
